@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notas Permanentes (localStorage)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="contenedor">
+    <h1>💾 Notas Permanentes</h1>
+    <p class="subtitulo">Estas notas sobreviven aunque recargues con F5:</p>
+
+    <div class="fila-input">
+      <input id="notaInput" type="text" placeholder="Escribe una nota..." />
+      <button id="guardarBtn">Guardar</button>
+    </div>
+
+    <ul id="listaNotas"></ul>
+
+    <button id="borrarTodoBtn" class="btn-peligro">Borrar todas</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
