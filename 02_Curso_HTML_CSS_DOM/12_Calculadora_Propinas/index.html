@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <section>
+        <h1>🧾 Calculadora de Propinas</h1>
+        <form class="formulario">
+            <div class="contenedor">
+                <label for="cuenta">Cuenta ($)</label>
+                <input id="cuenta" type="text" placeholder="Costo de todos los productos">
+            </div>
+            <div class="contenedor">
+                <label for="personas">Personas </label>
+                <input id="personas" type="text" value="1">
+            </div>
+
+            <div class="btn-container">
+                <button   class="data-porcentaje active" type="button" data-porcentaje="10">10%</button>
+                <button class="data-porcentaje" type="button" data-porcentaje="20">20%</button>
+                <button class="data-porcentaje" type="button" data-porcentaje="25">25%</button>
+            </div>
+
+            <div class="caja-resultado">
+                <p>Propina: <span id="propina">$0.00</span></p>
+                <p>Total a pagar: <span id="Total">$0.00</span></p>
+                <p>Por persona:<span id="TotalPorPersona">$0.00</span></p>
+
+            </div>
+        </form>
+    </section>
+    <script src="app.js"></script>
+</body>
+
+</html>
