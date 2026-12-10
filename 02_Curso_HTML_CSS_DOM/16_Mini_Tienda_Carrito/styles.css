@@ -1,0 +1,384 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "montserrat", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* background-color: red; */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 100px;
+    background-color: rgb(240, 240, 240);
+}
+
+header .contador-pequeno {
+    background-color: rgb(212, 212, 212);
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    /* height: 100vh; */
+    /* align-self: stretch; */
+    /* align-self: stretch; */
+    /* background-color: red; */
+}
+
+main>section:first-child {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+ul {
+    /* background-color: red; */
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    /* padding: 0px 50px; */
+    /* gap: 25px; */
+
+}
+
+ul li {
+    width: 100%;
+    padding: 20px 40px;
+    background-color: #f1f1f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+
+}
+
+.activo {
+    background-color: lightblue;
+    font-weight: 900;
+    color: rgb(16, 78, 98);
+}
+
+.lista-catalogo {
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    /* padding: 10px; */
+}
+
+.ejemplo {
+    background-color: red;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 25px;
+}
+
+.seccion-carrito {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    /* align-items: center;   */
+}
+
+.top-carrito {
+    width: 100%;
+    padding: 20px 40px;
+    background-color: #f1f1f1;
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+    /* font-size: 18px; */
+}
+
+.productos-carrito {
+    /* background-color:red;  */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* align-self: stretch; */
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.totales {
+    /* background-color: red; */
+    background-color: #f1f1f1;
+
+}
+
+.totales p {
+    font-size: 17px;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.totales p span {
+    font-weight: 700;
+    font-size: 25px;
+}
+
+.btns {
+    display: flex;
+    /* justify-content: space-around; */
+}
+
+.btns button:nth-child(1):hover {
+    background-color: lightblue;
+    color: rgb(15, 86, 109);
+    width: 150%;
+    letter-spacing: 5px;
+
+}
+
+.btns button:nth-child(2):hover {
+    background-color: rgb(230, 173, 173);
+    color: rgb(59, 0, 0);
+    letter-spacing: 5px;
+    width: 150%;
+}
+
+.seccion-pago {
+    width: 100%;
+    border: none;
+    padding: 25px 0px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 0.3s ease, color 0.3s ease, letter-spacing 0.3s ease, width 0.3s ease;
+}
+
+.btn-producto {
+    width: 100%;
+    border: none;
+    padding: 15px 0px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 15px;
+    transition: background-color 0.3s ease, color 0.6s ease, letter-spacing 0.3s ease, width 0.3s ease;
+}
+
+button:hover {
+    background-color: rgb(0, 93, 124);
+    color: #fff;
+}
+
+
+
+article {
+    display: flex;
+    flex-direction: column;
+    /* background-color: red; */
+    padding: 20px;
+    gap: 10px;
+    /* min-height: 0; */
+    flex-shrink: 0;
+}
+
+article span {
+    font-size: 100px;
+    text-align: center;
+}
+
+article h1 {
+    font-size: 20px;
+    font-weight: 100;
+}
+
+
+article p:nth-of-type(1) {
+    font-size: 15px;
+    background-color: lightblue;
+    border-radius: 10px;
+    padding: 5px 15px;
+}
+
+article p:nth-of-type(2) {
+    font-size: 20px;
+    font-weight: 800;
+
+}
+
+
+
+.caja-carrito {
+    display: flex;
+    background-color: rgb(246, 246, 246);
+    padding: 10px;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.caja-agrupada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* background-color: red; */
+}
+
+.caja-img {
+    text-align: center;
+    font-size: 30px;
+    width: 15%;
+    /* background-color: red; */
+    /* padding: 10px; */
+    /* display: flex;
+    /* justify-content: center; */
+    /* align-items: center;  */
+}
+
+.caja-precio {
+    padding: 10px;
+    font-size: 20px;
+    font-weight: 700;
+
+}
+
+.agrupar {
+    width: 50%;
+    min-width: 100px;
+}
+
+.agrupar p:nth-child(1) {
+    font-size: 10px;
+    font-weight: 900;
+    /* background-color: red; */
+}
+
+.agrupar p:nth-child(2) {
+
+    font-size: 20px;
+    font-weight: 400;
+    /* background-color: red; */
+}
+
+
+
+
+.modal-overlay {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.modal-activo {
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta {
+    gap: 10px;
+    background-color: #fff;
+    width: 50%;
+    /* height: 30%; */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 50px;
+    border-radius: 20px;
+}
+
+.tarjeta p {
+    color: #5c5c5c;
+    font-size: 25px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.btn-cancelar {
+    gap: 20px;
+    display: flex;
+    /* background-color: red; */
+}
+
+.btn-cancelar button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.btn-cancelar button:nth-child(1):hover {
+    background-color: lightblue;
+
+}
+
+.btn-cancelar button:nth-child(2):hover {
+    background-color: rgb(188, 69, 69);
+
+}
+
+.agrupar p:nth-child(2) {
+    /* background-color: red; */
+    white-space: nowrap;
+    /* 1. Que no salte a otra línea */
+    overflow: hidden;
+    /* 2. Que esconda lo que se pasa */
+    text-overflow: ellipsis;
+    /* 3. Que ponga los "..." al final */
+}
+
+.btn-carrito {
+    /* background-color: ted; */
+    border-radius: 100%;
+    width: 23px;
+    height: 23px;
+
+}
+
+.primer-espacio {
+    gap: 5px;
+    display: flex;
+    justify-content: center;
+    /* padding: 20px 5px; */
+    width: 23%;
+}
+
+.boton{
+    cursor: pointer;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+.tarjeta-catalogo{
+    justify-content: space-between;
+}
+
+.listaProductosFinales{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.listaProductosFinales li{
+    padding: 2px 10px;
+}
+
+.apagado{
+    display: none;
+}

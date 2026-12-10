@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>🛒 Mini Tienda</h1>
+        <span class="contador-pequeno"><span id="contador">0</span> productos</span>
+    </header>
+    <main>
+        <section>
+            <nav>
+                <ul>
+                    <li  class="boton activo" data-lista="Todos">Todos</li>
+                    <li class="boton" data-lista="Ropa">Ropa</li>
+                    <li class="boton" data-lista="Tegnologia">Tegnologia</li>
+                    <li class="boton" data-lista="Celulares">Celulares</li>
+                </ul>
+            </nav>
+            <section class="lista-catalogo" id="catalogo">
+
+
+
+            </section>
+        </section>
+        <section class="seccion-carrito">
+            <h1 class="top-carrito">Tu carrito</h1>
+            <section class="productos-carrito" id="carritoLista">
+
+
+            </section>
+            <div class="totales">
+                <p>Precio total <span id="contador-producto">$0</span></p>
+                <div class="btns">
+                    <button class="seccion-pago" id="btn-pagar">Pagar</button>
+                    <button class="seccion-pago apagado" id="btn-vaciar">Vaciar Carrito</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modalvaciar">
+        <div class="tarjeta">
+            <p>¿Estás seguro de que deseas vaciar el carrito?</p>
+            <div class="btn-cancelar">
+                <button id="cancelar">Cancelar</button>
+                <button id="vaciar">Sí, vaciar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalPagar">
+        <div class="tarjeta">
+            <p class="texto">la compra se efectuo correctamente</p>
+            <ul class="listaProductosFinales"></ul>
+            <div class="btn-cancelar">
+                <button id="aceptar">aceptar</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
