@@ -26,13 +26,13 @@ function dibujar() {
     console.log(gastos)
 
     // guardar datos de memeoria
-    if (gastos.length > 0) {
+
         const gastosTotales = gastos.reduce((acc, monto) => {
             return acc + parseInt(monto.monto)
         }, 0).toFixed(2)
 
         total.innerHTML = `$${gastosTotales}`
-    }
+
 
 
     // crear gastos en pantalla
@@ -56,29 +56,37 @@ function dibujar() {
         })
     })
 
-
-    // modificar btn para crear gastos
-    agregarBtn.addEventListener(`click`, () => {
-        const validacionDescripcion = descInput.value.trim()
-        const validacionMonto = montoInput.value.trim()
-
-        if (validacionDescripcion === `` || validacionMonto === ``) return
-
-        const data = {
-            id: gastos.length + 1,
-            descripcion: validacionDescripcion,
-            monto: validacionMonto
-        }
-
-        gastos.push(data)
-        console.log(gastos)
-        localStorage.setItem(`gastos`, JSON.stringify(gastos))
-        console.log(gastos)
-        dibujar()
-    })
-
-
 }
+
+montoInput.addEventListener(`keydown`, (e) => {
+    if(e.key === `Enter`) agregarBtn.click()
+})
+
+// modificar btn para crear gastos
+agregarBtn.addEventListener(`click`, () => {
+    const validacionDescripcion = descInput.value.trim()
+    const validacionMonto = montoInput.value.trim()
+    //limpiar
+    descInput.value = ``
+    montoInput.value = ``
+6
+
+    if (validacionDescripcion === `` || validacionMonto === ``) return
+
+    const data = {
+        id: gastos.length + 1,
+        descripcion: validacionDescripcion,
+        monto: Number(validacionMonto)
+    }
+
+    gastos.push(data)
+    console.log(gastos)
+    localStorage.setItem(`gastos`, JSON.stringify(gastos))
+    console.log(gastos)
+    dibujar()
+
+    descInput.focus()
+})
 
 
 dibujar()

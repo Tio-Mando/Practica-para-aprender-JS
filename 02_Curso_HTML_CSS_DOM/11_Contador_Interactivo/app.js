@@ -14,7 +14,9 @@ btnMas.addEventListener(`click`, () => {
     if (valor > 0) {
         contador.style.color = "rgb(27, 146, 76)";
         body.style.background = `rgb(${valor + 27},${valor + 146} , ${valor + 76})`;
-    }
+    } else if (valor === 0) (
+        body.style.background = `rgb(236, 236, 236)`
+    )
 })
 
 btnreset.addEventListener(`click`, () => {
@@ -31,5 +33,7 @@ btnMenos.addEventListener(`click`, () => {
     if (valor < 0) {
         contador.style.color = "rgb(227, 127, 65)";
         body.style.background = `rgb(${valor + 227},${valor + 127} , ${valor + 65})`;
-    }
+    } else if (valor === 0) (
+        body.style.background = `rgb(236, 236, 236)`
+    )
 })

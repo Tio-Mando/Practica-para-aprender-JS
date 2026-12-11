@@ -32,3 +32,5 @@ setTimeout(() => {
     copiar.textContent = `copiar texto`
 }, 2000);
 })
+
+generar.click()
