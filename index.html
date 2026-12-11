@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Práctica para aprender JS — HTML, CSS y DOM</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f6f7fb;
+      --bg-dark: #0f172a;
+      --surface-light: #ffffff;
+      --surface-dark: #1e293b;
+      --border-light: #e2e8f0;
+      --border-dark: #334155;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #2563eb;
+      --accent-dark: #60a5fa;
+      --badge-bg-light: #dbeafe;
+      --badge-bg-dark: #1e3a8a;
+      --badge-text-light: #1d4ed8;
+      --badge-text-dark: #bfdbfe;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --badge-bg: var(--badge-bg-light);
+      --badge-text: var(--badge-text-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --badge-bg: var(--badge-bg-dark);
+        --badge-text: var(--badge-text-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+        --badge-text: light-dark(var(--badge-text-light), var(--badge-text-dark));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      inline-size: min(1100px, 100% - 2rem);
+      margin-inline: auto;
+      padding-block: 2.5rem 4rem;
+    }
+
+    header {
+      margin-block-end: 2.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section + section {
+      margin-block-start: 3rem;
+    }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.35rem;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      grid-row: span 3;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-rows: subgrid;
+      gap: 0.5rem;
+      padding: 1.15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .badge {
+      display: inline-block;
+      inline-size: fit-content;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .js-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .js-list a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .js-list a:hover,
+    .js-list a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Práctica para aprender JS</h1>
+      <p class="subtitle">Proyectos de HTML, CSS, DOM y ejercicios de JavaScript — Tio-Mando</p>
+    </header>
+
+    <section aria-labelledby="proyectos-web">
+      <h2 id="proyectos-web">02 · Curso HTML, CSS y DOM</h2>
+      <div class="grid">
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/01_Mi_Primera_Web/">
+          <span class="badge">01</span>
+          <h3>Mi Primera Web</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/02_Perfil_CSS/">
+          <span class="badge">02</span>
+          <h3>Perfil CSS</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/03_Lista_De_Tareas/">
+          <span class="badge">03</span>
+          <h3>Lista de Tareas</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/04_Buscador_API/">
+          <span class="badge">04</span>
+          <h3>Buscador API</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/05_LocalStorage_Notas/">
+          <span class="badge">05</span>
+          <h3>Notas con localStorage</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/06_Control_De_Gastos/">
+          <span class="badge">06</span>
+          <h3>Control de Gastos</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/07_Tarjeta_Producto/">
+          <span class="badge">07</span>
+          <h3>Tarjeta de Producto</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/08_Navbar_Flexbox/">
+          <span class="badge">08</span>
+          <h3>Navbar Flexbox</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/09_Galeria_Grid/">
+          <span class="badge">09</span>
+          <h3>Galería Grid</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/10_Formulario_Login/">
+          <span class="badge">10</span>
+          <h3>Formulario Login</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/11_Contador_Interactivo/">
+          <span class="badge">11</span>
+          <h3>Contador Interactivo</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/12_Calculadora_Propinas/">
+          <span class="badge">12</span>
+          <h3>Calculadora de Propinas</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/13_Generador_Colores/">
+          <span class="badge">13</span>
+          <h3>Generador de Colores</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/14_Filtro_Lista_En_Vivo/">
+          <span class="badge">14</span>
+          <h3>Filtro de Lista en Vivo</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/15_Tabs_Interactivos/">
+          <span class="badge">15</span>
+          <h3>Tabs Interactivos</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+        <a class="card" href="./02_Curso_HTML_CSS_DOM/16_Mini_Tienda_Carrito/">
+          <span class="badge">16</span>
+          <h3>Mini Tienda Carrito</h3>
+          <span class="card-link">Abrir proyecto →</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="ejercicios-js">
+      <h2 id="ejercicios-js">01 · Curso JavaScript (código en GitHub)</h2>
+      <ul class="js-list">
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/00_practica_recorrer.js">00 · Recorrer</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/02_EjercicioSpreetOperator.js">02 · Spread Operator</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/03_EjercicioDeSpreetOperatorConArray.js">03 · Spread con Array</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/04_EjercicioRestOperator.js">04 · Rest Operator</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/05_FuncionesPuras.js">05 · Funciones Puras</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/06_MetodosBusquedaYCRUD.js">06 · Búsqueda y CRUD</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/07_ScopeYClosures.js">07 · Scope y Closures</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/08_AsincroniaYPromesas.js">08 · Asincronía y Promesas</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/09_ConsumoDeAPIsYTransformacion.js">09 · Consumo de APIs</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/10_EnvioDeDatosPOST.js">10 · Envío de Datos POST</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/11_ActualizarYEliminarDatos.js">11 · Actualizar y Eliminar</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/12_ClasesYObjetos.js">12 · Clases y Objetos</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/13_MapSetYObjetos.js">13 · Map, Set y Objetos</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/14_HerenciaYClasesAvanzadas.js">14 · Herencia y Clases</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/15_app.js">15 · App</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/15_carrito.js">15 · Carrito</a></li>
+        <li><a href="https://github.com/Tio-Mando/Practica-para-aprender-JS/blob/main/01_Curso_JavaScript/15_herramientas.js">15 · Herramientas</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
