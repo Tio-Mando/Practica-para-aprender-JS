@@ -44,15 +44,16 @@ button {
     transition: background 0.3s ease;
 }
 
-button:disabled{
+button:disabled {
     background-color: #eaeaea;
     color: #505050;
+    cursor: not-allowed;
 }
 
 button:hover:not(:disabled) {
     background-color: rgb(11, 63, 80);
     color: #fff;
-    cursor: not-allowed;.
+
 }
 
 .onfo {
