@@ -88,6 +88,7 @@ async function filtrar() {
             return name.toLowerCase().includes(nombreABuscar) || status.toLowerCase().includes(nombreABuscar) || species.toLowerCase().includes(nombreABuscar)
             // return elemento.name.toLowerCase().includes(nombreABuscar)
         })
+        if (filtrarnombres.length === 0) return galeria.textContent = `no se encontro la palabra solicitada`
         pintarGaleria(filtrarnombres)
     }
 }
