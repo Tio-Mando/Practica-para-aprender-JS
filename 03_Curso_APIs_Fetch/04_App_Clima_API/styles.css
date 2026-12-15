@@ -1,0 +1,95 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "montserrat", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+}
+
+.sector-busqueda {
+    display: flex;
+    height: 80px;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 10px 200px;
+    background-color: rgb(234, 234, 234);
+    gap: 10px;
+}
+
+.buscador {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.buscador:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-buscar {
+    width: 20%;
+    border: none;
+    background-color: #dddddd;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+.btn-buscar:hover {
+    background-color: #000;
+
+    color: #fff;
+}
+
+.tarjeta {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgb(235, 251, 255);
+    width: 100%;
+    padding: 50px;
+    flex: 1;
+}
+
+.etiqueta {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.contenido {
+    font-size: 24px;
+    font-weight: 200;
+}
+
+.despliegue {
+    /* background-color: red; */
+    margin: 0 200px;
+    display: flex;
+    flex: 1;
+    /* justify-content: center;
+    align-items: center;
+    flex: 1;
+    font-size: 30px;
+    font-weight: 900; */
+}
+
+.emoji {
+    font-size: 200px;
+    font-weight: 800;
+}
+.Temoji {
+    font-size: 30px;
+    font-weight: 800;
+}
