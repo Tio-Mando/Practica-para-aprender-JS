@@ -1,0 +1,140 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "montserrat", sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: #ededed;
+    justify-content: center;
+    align-items: center;
+    padding: 0 25%;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    /* width: 50%; */
+    padding: 25px;
+    border-radius: 20px;
+    /* height: 800px; */
+    flex: 1;
+    height: 90%;
+    gap: 20px;
+}
+
+.fromulario {
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+
+}
+
+.dar-titulo {
+    display: flex;
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+}
+
+.espacio-tareas {
+    background-color: rgb(239, 239, 239);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-items: start;
+}
+
+.tarjeta {
+    display: flex;
+    background-color: rgb(244, 244, 244);
+    width: 100%;
+    padding: 20px;
+    justify-content: space-between;
+    align-items: center;
+    /* height: 80px; */
+    border-radius: 10px;
+    /* flex: 1; */
+    /* height: 100px; */
+    /* min-height: 100px; */
+}
+
+.toggle-aprobado {
+    border: 3px solid #000000;
+}
+
+.contenido {
+    font-size: 18px;
+}
+
+#check {
+    /* background-color: red; */
+    /* aspect-ratio: 1; */
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.etiqueta {
+
+    padding: 3px 15px;
+    border-radius: 10px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.terminada {
+    background-color: #00c50a;
+    color: #ffffff;
+}
+
+.terminadaFondo {
+    background-color: #cdffcf;
+    /* color: #ffffff; */
+}
+
+.porHacer {
+    background-color: #ffbf1e;
+    color: #443100;
+}
+
+input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #10b981;
+    /* color verde al marcarlo */
+}
+
+.menuContextual {
+    position: fixed;
+    display: none;
+    z-index: 100;
+}
+#btnEliminar{
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 15px;
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease , color 0.3s ease;
+}
+#btnEliminar:hover{
+    background-color: #3e3e3e;
+    color: #fff;
+}
+
+.activo{
+    display: block;
+}
